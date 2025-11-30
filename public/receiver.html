@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptor (Parlantes)</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        button { padding: 15px 30px; font-size: 18px; cursor: pointer; background-color: #28a745; color: white; border: none; border-radius: 5px; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+        #estado { margin-top: 20px; font-size: 1.2em; color: #555; }
+    </style>
+</head>
+<body>
+
+    <h1>🔊 Receptor de Audio</h1>
+    <p>Haz clic en el botón para activar los altavoces y recibir la transmisión.</p>
+
+    <button id="btn-activar">🔈 Activar Audio</button>
+    <div id="estado">Audio desactivado (Esperando click...)</div>
+
+    <!-- Etiqueta de audio donde inyectaremos el stream -->
+    <audio id="audio-player" controls autoplay></audio>
+    <!-- Librería Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Nuestro script lógico -->
+    <script src="receiver.js"></script>
+
+</body>
+</html>
